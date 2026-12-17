@@ -528,6 +528,90 @@ body{position:relative;isolation:isolate;}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}html{scroll-behavior:auto;}}
 
+/* ---------- v4.2 photos and one-page academic report ---------- */
+.name-btn{display:flex;align-items:center;gap:10px;}
+.nm-t{display:block;min-width:0;}
+.av{width:34px;height:42px;border-radius:7px;object-fit:cover;flex:none;background:var(--sunk);box-shadow:0 0 0 1px var(--line);}
+.av.ini{display:inline-grid;place-items:center;font-weight:700;font-size:.72rem;color:var(--muted);}
+.av.lg{width:72px;height:90px;border-radius:10px;font-size:1.1rem;}
+.photo-row{display:flex;gap:14px;align-items:center;}
+.pic-dot{color:var(--ok);font-size:.7em;}
+.linkish{text-decoration:underline;color:var(--accent);font-weight:700;}
+#acMeasure{position:fixed;left:-4000px;top:0;visibility:hidden;pointer-events:none;}
+#cardPreview{min-width:0;max-width:100%;overflow:hidden;}
+.cards-work>div{min-width:0;}
+#cardPreview .ac-wrap{max-width:100%;}
+.ac-wrap{position:relative;overflow:hidden;margin-bottom:12px;}
+.ac{--ac-ink:#1C2A55;--ac-acc:#A8863A;--ac-tint:#EEF1F8;--ac-th:#1C2A55;--ac-thc:#fff;--fs:9.4pt;
+  width:186mm;height:272mm;box-sizing:border-box;background:#fff;color:#1A1F2B;transform-origin:0 0;overflow:hidden;
+  font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-size:var(--fs);line-height:1.3;text-align:left;
+  box-shadow:0 3px 18px rgba(10,20,40,.22);}
+.ac[data-tone="maroon"]{--ac-ink:#6A1B2A;--ac-acc:#A8863A;--ac-tint:#F8F0F0;--ac-th:#6A1B2A;}
+.ac[data-tone="forest"]{--ac-ink:#1F4A39;--ac-acc:#A08540;--ac-tint:#EEF5F1;--ac-th:#1F4A39;}
+.ac[data-tone="slate"]{--ac-ink:#2B323C;--ac-acc:#8A929E;--ac-tint:#F4F5F7;--ac-th:#E3E6EA;--ac-thc:#1A1F2B;}
+.ac *{box-sizing:border-box;}
+.ac.ac-over{height:auto;min-height:272mm;}
+.ac.ac-over .ac-cm{break-inside:auto;}
+.ac-in{min-height:100%;padding:5.5mm 7mm 4.5mm;display:flex;flex-direction:column;border:.7mm solid var(--ac-ink);outline:.25mm solid var(--ac-acc);outline-offset:-1.7mm;}
+.ac h3,.ac h4,.ac h6,.ac-school,.ac-grade b,.ac-crest span,.ac-avg b{font-family:Georgia,"Times New Roman",serif;}
+.ac-head{display:grid;grid-template-columns:19mm 1fr 21mm;gap:4mm;align-items:center;padding:.5mm 1mm 2.2mm;border-bottom:3px double var(--ac-ink);}
+.ac-crest{width:18mm;height:18mm;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--ac-ink);box-shadow:0 0 0 .5mm #fff,0 0 0 .9mm var(--ac-acc);}
+.ac-crest span{color:#F4E7C6;font-size:2.1em;letter-spacing:.04em;}
+.ac-crest:has(img){background:#fff;box-shadow:none;border-radius:0;}
+.ac-crest img{width:100%;height:100%;object-fit:contain;}
+.ac[data-tone="slate"] .ac-crest span{color:#fff;}
+.ac-title{text-align:center;}
+.ac-school{margin:0;font-size:1.85em;line-height:1.1;color:var(--ac-ink);text-transform:uppercase;letter-spacing:.06em;}
+.ac-title h3{margin:1.2mm 0 0;font-size:1.25em;font-weight:400;font-variant:small-caps;letter-spacing:.14em;color:var(--ac-acc);}
+.ac-term{margin:.6mm 0 0;font-size:.9em;color:#4A5160;}
+.ac-photo{width:21mm;height:26mm;border:.35mm solid var(--ac-ink);padding:.7mm;background:#fff;}
+.ac-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.ac-photo span{width:100%;height:100%;display:grid;place-items:center;background:var(--ac-tint);color:var(--ac-ink);font-weight:700;font-size:1.6em;}
+.ac-info{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;margin-top:2.4mm;border:.25mm solid #CBD0DA;}
+.ac-info>div{padding:1mm 2mm;border-right:.25mm solid #CBD0DA;min-width:0;}
+.ac-info>div:last-child{border-right:0;}
+.ac-info span{display:block;font-size:.74em;text-transform:uppercase;letter-spacing:.06em;color:#5C6372;}
+.ac-info b{display:block;font-size:1.04em;color:#151A24;overflow-wrap:anywhere;}
+.ac-avg{background:var(--ac-tint);}
+.ac-avg b{font-size:1.35em;color:var(--ac-ink);}
+.ac-avg b small{font-size:.6em;color:#5C6372;}
+.ac-avg em{display:block;font-size:.82em;color:var(--ac-acc);font-weight:700;font-style:italic;}
+.ac-h{margin:2.6mm 0 1.2mm;font-size:.98em;font-weight:700;color:var(--ac-ink);text-transform:uppercase;letter-spacing:.08em;border-bottom:.3mm solid var(--ac-acc);padding-bottom:.6mm;}
+.ac-tbl{width:100%;border-collapse:collapse;table-layout:fixed;}
+.ac-tbl th{background:var(--ac-th);color:var(--ac-thc);font-size:.76em;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:1.2mm 1.6mm;font-weight:700;}
+.ac-tbl th:nth-child(1){width:24%;}.ac-tbl th:nth-child(2){width:33%;}.ac-tbl th:nth-child(3){width:10%;}
+.ac-tbl td{padding:.8mm 1.6mm;border-bottom:.25mm solid #D5D9E2;vertical-align:middle;}
+.ac-tbl tbody tr:nth-child(even) td{background:var(--ac-tint);}
+.ac-sub b{display:block;color:#151A24;}
+.ac-sub span{display:block;font-size:.8em;color:#5C6372;}
+.ac-cells{display:flex;flex-wrap:wrap;gap:.9mm;}
+.ac-cells span{display:inline-flex;align-items:baseline;gap:.7mm;border:.25mm solid #C3C9D6;border-radius:1mm;padding:.15mm 1.3mm;background:#fff;font-weight:700;color:#151A24;white-space:nowrap;}
+.ac-cells em{font-style:normal;color:var(--ac-ink);font-size:.82em;}
+.ac-cells small{font-weight:400;color:#6A7180;font-size:.78em;}
+.ac-tot{font-size:.8em;color:#4A5160;margin-top:.6mm;}
+.ac-grade{text-align:center;}
+.ac-grade b{font-size:1.55em;color:var(--ac-ink);}
+.ac-grade small{color:#6A7180;margin-left:.6mm;}
+.ac-hab{font-size:.84em;}
+.ac-mut{display:block;font-size:.8em;color:#6A7180;}
+.ac-key{margin:1mm 0 0;font-size:.76em;color:#5C6372;font-style:italic;}
+.ac-cms{columns:2;column-gap:6mm;}
+.ac-cm{break-inside:avoid;margin:0 0 1.5mm;}
+.ac-cm h6{margin:0 0 .4mm;font-size:.98em;color:var(--ac-ink);}
+.ac-cm h6 span{font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-weight:400;font-size:.82em;color:#5C6372;}
+.ac-cm p{margin:0;hyphens:auto;}
+.ac-hr{border-left:1mm solid var(--ac-acc);background:var(--ac-tint);padding:1.6mm 3mm;}
+.ac-hr p{margin:0;}
+.ac-sign{margin-top:auto;padding-top:3mm;display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;font-size:.8em;color:#5C6372;}
+.ac-sign>div{display:flex;flex-direction:column;}
+.ac-sign span{height:6mm;border-bottom:.25mm solid #333;margin-bottom:1mm;}
+.ac-sign b{color:#151A24;font-size:1.05em;}
+@media print{
+  #printArea .ac-wrap{overflow:visible;height:auto !important;margin:0;}
+  #printArea .ac{box-shadow:none;transform:none !important;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #printArea .ac-wrap:last-child .ac{break-after:auto;page-break-after:auto;}
+}
+@media print{@page{size:A4;margin:9mm;}}
 </style>
 </head>
 <body>
@@ -645,6 +729,7 @@ body{position:relative;isolation:isolate;}
         <label class="btn primary" style="cursor:pointer">Choose file<input type="file" id="impFile" accept=".xlsx,.csv,.tsv,.txt" hidden></label>
         <span class="msg">or drag a .xlsx or .csv file here</span>
       </div>
+      <p class="msg" style="margin-top:8px">Student photos: put each photo in the cell next to the student’s name (Insert, Picture, Place in cell, or a picture over the cell). The photos come in with the marks. No photos in the sheet? <label class="linkish" style="cursor:pointer">Add photo files<input type="file" id="photoFiles" accept="image/*" multiple hidden></label> named after each student, for example Khan Ali.jpg.</p>
       <details style="margin-top:10px"><summary class="msg" style="cursor:pointer">Or paste the sheet instead (select the whole table in Google Sheets, copy, paste here)</summary>
         <textarea id="impPaste" placeholder="Paste the table here, including the header row"></textarea>
         <div class="row-btns"><button class="btn" id="impPasteBtn" type="button">Use pasted table</button></div>
@@ -771,8 +856,11 @@ body{position:relative;isolation:isolate;}
       <div id="cardWork" hidden>
         <div class="cards-top">
           <label class="field">Grade and division<select id="cardGroup"></select></label>
-          <label class="field">Card style<select id="cardStyle"><option value="cert">Glass certificate</option><option value="classic">Classic certificate</option><option value="academic">Academic</option><option value="soft">Soft neumorphic</option><option value="table">Simple table</option></select></label>
+          <label class="field">Card colour<select id="cardStyle"><option value="navy">Academic navy</option><option value="maroon">Academic maroon</option><option value="forest">Academic green</option><option value="slate">Academic grey (saves ink)</option><option value="table">Simple table</option></select></label>
           <label class="field">Principal<input id="headName" type="text" placeholder="optional"></label>
+          <label class="field">Academic year<input id="cardYear" type="text" placeholder="e.g. 2026 to 2027"></label>
+          <label class="btn" style="cursor:pointer">Student photos<input type="file" id="cardPhotos" accept=".xlsx,image/*" multiple hidden></label>
+          <label class="btn" style="cursor:pointer">School logo<input type="file" id="cardLogo" accept="image/*" hidden></label><span class="msg" id="logoState"></span>
           <button class="btn" id="tutorDraftAll" type="button">Draft missing homeroom comments</button>
           <button class="btn primary" id="cardPrint" type="button">Print or save as PDF</button>
           <button class="btn" id="cardDoc" type="button">Word document</button>
@@ -781,6 +869,7 @@ body{position:relative;isolation:isolate;}
         <div class="cards-work">
           <ul class="card-list" id="cardList"></ul>
           <div>
+            <p class="msg" id="cardFit" aria-live="polite"></p>
             <div id="cardPreview"></div>
             <div class="tutor-box">
               <label class="legend" for="tutorText">Homeroom comment</label>
@@ -795,13 +884,14 @@ body{position:relative;isolation:isolate;}
 </div>
 <footer class="credit">TeachersHub Report Writer, made by Muhammad Tariq. Contact <a href="mailto:tariq.biotech639@gmail.com" target="_blank">tariq.biotech639@gmail.com</a> or <a href="https://www.linkedin.com/in/mtariq639" target="_blank" rel="noopener">LinkedIn</a>.</footer>
 <div hidden>
+<input type="file" id="onePhoto" accept="image/*" hidden>
 </div>
 
 <dialog id="askDlg"><form method="dialog" id="askForm"><h3 id="askTitle"></h3><input id="askInput" type="text" autocomplete="off"><div class="row-btns"><button class="btn" value="cancel" type="submit" formnovalidate>Cancel</button><button class="btn primary" id="askOk" value="ok" type="submit">Save</button></div></form></dialog>
 
 <dialog id="aboutDlg"><form method="dialog">
   <h3>TeachersHub Report Writer</h3>
-  <p class="dlg-p">Version 4.1</p>
+  <p class="dlg-p">Version 4.2</p>
   <p class="about-p">Write clear, personal end-of-term report comments in minutes for IB MYP and DP, British KS3, IGCSE and A Level (Cambridge and Pearson Edexcel), US letter-grade and NGSS standards-based, Indian CBSE, ICSE and ISC, or your own local curriculum. Enter marks or grades, choose a few options for each student, and the app drafts comments for you, offline or with an AI chatbot.</p>
   <p class="about-p"><b>Created by Muhammad Tariq</b><br>International science educator</p>
   <p class="about-p">Email: <a href="mailto:tariq.biotech639@gmail.com" target="_blank">tariq.biotech639@gmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/mtariq639" target="_blank" rel="noopener">linkedin.com/in/mtariq639</a></p>
@@ -828,7 +918,7 @@ body{position:relative;isolation:isolate;}
     <li><b>Write comments.</b> Choose a comment length at the top, then click Write all comments. Templates work offline. AI chatbot mode gives you a prompt to paste into Gemini, ChatGPT or Claude, then you paste the reply back.</li>
     <li><b>Check and send.</b> Read and edit each comment, then copy it or use Export to move comments into ManageBac, Toddle or your school’s system.</li>
     <li><b>Keep a backup.</b> Everything saves on this computer automatically. Use Save backup to keep a copy or move to another PC.</li>
-      <li><b>Make consolidated report cards.</b> Each subject teacher clicks Export, then Report card file, and sends it to the homeroom teacher. The homeroom teacher opens Report cards, loads the files, adds a homeroom comment for each student, and prints or exports the whole division in one go. Each student gets a certificate with a 0 to 100 bar for every subject, plus a page of subject details. Choose from four designs under Card style. Change the app background with the Background button at the top. Set Grade and division on each class so students are grouped correctly.</li>
+      <li><b>Make consolidated report cards.</b> Each subject teacher clicks Export, then Report card file, and sends it to the homeroom teacher. The homeroom teacher opens Report cards, loads the files, adds a homeroom comment for each student, and prints or exports the whole division in one go. Each student gets a one-page academic report: their photo, every subject with its criteria (out of 8 for MYP) and grade (out of 7 for IB), effort, behaviour and homework, each teacher’s comment and the homeroom comment. Add student photos and the school logo on the Report cards tab, or put photos next to the names in your marksheet. Change the app background with the Background button at the top. Set Grade and division on each class so students are grouped correctly.</li>
 </ol>
   <div class="row-btns"><button class="btn primary" value="ok" type="submit">Got it</button></div>
 </form></dialog>
@@ -1368,7 +1458,7 @@ const newId = () => Math.random().toString(36).slice(2,10);
 function mkStudent(name, g, n){
   const parts = name.trim().split(/\s+/);
   return {id:newId(), name:name.trim(), first:parts[parts.length-1], pr:g==="f"?"she":g==="m"?"he":"they",
-    marks:Array(n).fill(null), eng:1, beh:1, hw:1, eff:1, prog:null, att:null, ai:null, lpS:[], lpG:"", str:[], atlS:"", atlD:"", note:"", comment:"", pred:"", target:"", ia:[], co:{}, v:0};
+    marks:Array(n).fill(null), eng:1, beh:1, hw:1, eff:1, prog:null, att:null, ai:null, lpS:[], lpG:"", str:[], atlS:"", atlD:"", note:"", comment:"", pred:"", target:"", ia:[], co:{}, photo:"", v:0};
 }
 function normStudent(st, n){
   if(!Array.isArray(st.lpS)) st.lpS = Array.isArray(st.lp) ? st.lp.slice(0,2) : [];
@@ -1386,6 +1476,7 @@ function normStudent(st, n){
   if(!Array.isArray(st.marks)) st.marks = [];
   while(st.marks.length<n) st.marks.push(null);
   if(typeof st.v!=="number") st.v = 0;
+  if(typeof st.photo!=="string" || !/^data:image\//.test(st.photo)) st.photo = "";
   if(!st.id) st.id = newId();
   return st;
 }
@@ -1709,7 +1800,7 @@ function renderHead(){
 function rowInner(c, st){
   const K = comps(c), ov = overall(c, st), open = state.open===st.id, sc = scaleOf(c), sel = !isMyp(c) && native(c);
   return `<div class="row">
-    <button class="name-btn" type="button" data-act="toggle" aria-expanded="${open}"><span class="nm">${esc(st.name)}</span><span class="sub">${open?"Hide options":"Set options"}</span></button>
+    <button class="name-btn" type="button" data-act="toggle" aria-expanded="${open}">${avatar(c, st)}<span class="nm-t"><span class="nm">${esc(st.name)}</span><span class="sub">${open?"Hide options":"Set options"}</span></span></button>
     ${st.marks.slice(0,K.length).map((m,i)=> sel
       ? `<select class="mk gsel" data-k="mark" data-i="${i}" aria-label="${esc(st.name)}, ${esc(K[i].n)}"><option value="">–</option>${sc.g.map((x,j)=>`<option value="${j}" ${m===j?"selected":""}>${esc(x[0])}</option>`).join("")}</select>`
       : `<input class="mk" type="number" min="0" max="${maxOf(c,i)}" step="${c.entry==="raw"?"0.5":"1"}" inputmode="decimal" data-k="mark" data-i="${i}" value="${m==null?"":m}" aria-label="${esc(st.name)}, ${esc(K[i].n)}">`).join("")}
@@ -1717,6 +1808,11 @@ function rowInner(c, st){
     <span class="stamp ${ov==null?"empty":""} ${ov&&ov.lab.length>2?"long":""} ${ov&&ov.pred?"pred":""}" data-role="stamp" title="${ov&&ov.pred?"Predicted grade set by teacher":ov&&ov.partial?"Based on "+ov.done+" of "+ov.of+" components":""}" aria-label="Overall grade ${ov==null?"not available":esc(ov.lab)}">${ov==null?"–":esc(ov.lab)}</span>
     <span class="cstate ${st.comment.trim()?"done":""}" data-role="cstate">${st.comment.trim()?"Written":"No comment"}</span>
   </div>`;
+}
+const initials = n => String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+function avatar(c, st){
+  if(st.photo) return `<img class="av" src="${st.photo}" alt="">`;
+  return c.students.some(x=>x.photo) ? `<span class="av ini" aria-hidden="true">${esc(initials(st.name))}</span>` : "";
 }
 function segHtml(k, val, act){
   const opt = OPTIONAL.includes(k);
@@ -1751,6 +1847,7 @@ function detailHtml(c, st){
   }
   return `<div class="detail">
     <div class="opts">
+      <div class="wide photo-row">${st.photo?`<img class="av lg" src="${st.photo}" alt="Photo of ${esc(st.name)}">`:`<span class="av lg ini" aria-hidden="true">${esc(initials(st.name))}</span>`}<div><span class="legend">Student photo (shown on the report card)</span><div class="row-btns" style="margin:0"><button class="btn small" type="button" data-act="photo">${st.photo?"Change photo":"Add photo"}</button>${st.photo?'<button class="btn small" type="button" data-act="rmphoto">Remove photo</button>':""}</div></div></div>
       <label class="field wide">Name used in comment<input type="text" data-k="first" value="${esc(st.first)}"></label>
       ${examBlock}
       ${iaBlock}
@@ -1878,6 +1975,7 @@ function parseLine(raw, n, max){
   if(name && (!LETTER.test(name) || /\d/.test(name) || /^(no\.?|#|sr\.?|s\.?no|name|names|student|students|full name|grade|class|list)\b/i.test(name))) return {skip:true};
   return {name, nums};
 }
+function sortStudents(c){ c.students.sort((a,b)=>a.name.localeCompare(b.name, undefined, {sensitivity:"base", numeric:true})); }
 function importLines(text){
   const c = cls(), K = comps(c), n = K.length, gradeMode = !isMyp(c) && native(c);
   let added = 0, dup = 0, marked = 0, order = 0; const bad = [];
@@ -1893,6 +1991,7 @@ function importLines(text){
     }
     if(p.nums.length){ for(let i=0;i<n && i<p.nums.length;i++) st.marks[i] = p.nums[i]; marked++; }
   }
+  if(added) sortStudents(c);
   if(added || marked){ renderRail(); renderRoster(); scheduleSave(c.id); }
   return {added, dup, marked, bad:bad.length};
 }
@@ -2125,6 +2224,32 @@ $("addOne").addEventListener("click", addOne);
 $("oneName").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); addOne(); } });
 $("closeAdd").addEventListener("click", ()=>{ $("addPanel").hidden = true; const c = cls(); if(c && !state.open && c.students[0]){ state.open = c.students[0].id; renderRoster(); } });
 
+let photoTarget = null;
+$("onePhoto").addEventListener("change", async e=>{
+  const f = e.target.files[0]; e.target.value = ""; const c = cls(); if(!f || !c) return;
+  const st = c.students.find(x=>x.id===photoTarget); if(!st) return;
+  const url = await shrinkPhoto(f); if(!url){ setSaved("That picture could not be read. Try a .jpg or .png file."); return; }
+  st.photo = url; renderRoster(); scheduleSave(c.id);
+});
+const photoBase = n => n.replace(/\.[^.]+$/,"").replace(/[_.]+/g," ").replace(/\(\d+\)$/,"").trim();
+async function photosFromFiles(files, lookup){
+  let ok = 0; const miss = [];
+  for(const f of files){
+    if(!/^image\//.test(f.type) && !/\.(jpe?g|png|gif|bmp|webp)$/i.test(f.name)) continue;
+    const key = normName(photoBase(f.name)), hit = lookup(key);
+    if(!hit){ miss.push(f.name); continue; }
+    const url = await shrinkPhoto(f); if(url){ hit(url); ok++; } else miss.push(f.name);
+  }
+  return {ok, miss};
+}
+$("photoFiles").addEventListener("change", async e=>{
+  const files = [...e.target.files]; e.target.value = ""; const c = cls(); if(!c || !files.length) return;
+  $("impMsg").className = "msg"; $("impMsg").textContent = "Reading photos…";
+  const r = await photosFromFiles(files, key=>{ const st = c.students.find(x=>normName(x.name)===key); return st ? url=>{ st.photo = url; } : null; });
+  renderRoster(); scheduleSave(c.id);
+  $("impMsg").className = "msg " + (r.ok ? "good" : "err");
+  $("impMsg").textContent = `Added ${r.ok} photo${r.ok===1?"":"s"}.` + (r.miss.length ? ` No matching student for: ${r.miss.slice(0,5).join(", ")}${r.miss.length>5?"…":""}. Name each file after the student, for example Khan Ali.jpg.` : "");
+});
 const roster = $("roster");
 roster.addEventListener("click", e=>{
   const li = e.target.closest(".st[data-id]"); if(!li) return;
@@ -2149,6 +2274,8 @@ roster.addEventListener("click", e=>{
     li.querySelectorAll(`[data-act="lvl"][data-k="${k}"]`).forEach(b=>b.setAttribute("aria-pressed", b===act));
     scheduleSave(c.id);
   }
+  else if(a==="photo"){ photoTarget = st.id; $("onePhoto").click(); }
+  else if(a==="rmphoto"){ st.photo = ""; renderRoster(); scheduleSave(c.id); }
   else if(a==="write") writeOne(st, li);
   else if(a==="copy") copyText(st.comment.trim(), li.querySelector('[data-role="cmsg"]'));
   else if(a==="remove"){
@@ -2440,7 +2567,72 @@ async function unzip(buf){
     const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
     return await new Response(ds).text();
   };
-  return {names:Object.keys(out), read};
+  const readBin = async name => {
+    const e = out[name]; if(!e) return null;
+    const ln = dv.getUint16(e.loc+26,true), le = dv.getUint16(e.loc+28,true), start = e.loc+30+ln+le;
+    const data = u8.slice(start, start+e.csize);
+    if(e.method===0) return data;
+    if(typeof DecompressionStream==="undefined") return null;
+    const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(ds).arrayBuffer());
+  };
+  return {names:Object.keys(out), read, readBin};
+}
+const RNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+const tagsNS = (el, n) => el ? [...el.getElementsByTagNameNS("*", n)] : [];
+const rid = (el, a) => el ? (el.getAttribute("r:"+a) || el.getAttributeNS(RNS, a) || "") : "";
+function relPath(from, t){ if(!t) return ""; if(t.startsWith("/")) return t.slice(1); const p = from.split("/").slice(0,-1); t.split("/").forEach(x=>{ if(x==="..") p.pop(); else if(x && x!==".") p.push(x); }); return p.join("/"); }
+async function relsOf(z, xml, path){
+  const dir = path.split("/").slice(0,-1).join("/"), f = path.split("/").pop(), t = await z.read(dir+"/_rels/"+f+".rels"), m = {};
+  if(t) [...xml(t).getElementsByTagName("Relationship")].forEach(r=>{ if(r.getAttribute("TargetMode")!=="External") m[r.getAttribute("Id")] = relPath(path, r.getAttribute("Target")); });
+  return m;
+}
+/* Pictures placed "in cell" (Excel 365 and Google Sheets): cell vm attribute -> rich value -> media file */
+async function richPics(z, xml){
+  const rvTxt = await z.read("xl/richData/rdrichvalue.xml"); if(!rvTxt) return null;
+  const relTxt = await z.read("xl/richData/richValueRel.xml"), rels = await relsOf(z, xml, "xl/richData/richValueRel.xml");
+  const relIds = relTxt ? tagsNS(xml(relTxt), "rel").map(r=>rid(r,"id")) : [];
+  const stTxt = await z.read("xl/richData/rdrichvaluestructure.xml");
+  const keyIdx = stTxt ? tagsNS(xml(stTxt), "s").map(x=>Math.max(0, tagsNS(x,"k").findIndex(k=>/LocalImageIdentifier/.test(k.getAttribute("n")||"")))) : [];
+  const values = tagsNS(xml(rvTxt), "rv").map(r=>{ const vs = tagsNS(r,"v").map(v=>v.textContent), ki = keyIdx[+r.getAttribute("s")||0] || 0; return rels[relIds[+vs[ki]]] || ""; });
+  let vmMap = null; const md = await z.read("xl/metadata.xml");
+  if(md){
+    const d = xml(md), fut = tagsNS(d,"futureMetadata").find(f=>f.getAttribute("name")==="XLRICHVALUE");
+    const rvb = fut ? tagsNS(fut,"rvb").map(x=>+x.getAttribute("i")) : [], vmd = tagsNS(d,"valueMetadata")[0];
+    if(vmd) vmMap = tagsNS(vmd,"bk").map(bk=>{ const rc = tagsNS(bk,"rc")[0], v = rc ? +rc.getAttribute("v") : 0; return rvb.length ? rvb[v] : v; });
+  }
+  return vm => values[vmMap ? vmMap[vm-1] : vm-1] || "";
+}
+/* Pictures floating over cells: drawing anchors -> row and column */
+async function drawingPics(z, xml, sheetPath, sheetDoc){
+  const out = [], srels = await relsOf(z, xml, sheetPath);
+  for(const d of [...sheetDoc.getElementsByTagName("drawing")]){
+    const dp = srels[rid(d,"id")]; if(!dp) continue;
+    const t = await z.read(dp); if(!t) continue;
+    const doc = xml(t), drels = await relsOf(z, xml, dp);
+    tagsNS(doc,"twoCellAnchor").concat(tagsNS(doc,"oneCellAnchor")).forEach(a=>{
+      const from = tagsNS(a,"from")[0], blip = tagsNS(a,"blip")[0]; if(!from || !blip) return;
+      const num = n => +((tagsNS(from,n)[0]||{}).textContent||0);
+      const path = drels[rid(blip,"embed")]; if(!path) return;
+      out.push({r:num("row") + (num("rowOff")>95250 ? 1 : 0), c:num("col"), path});
+    });
+  }
+  return out;
+}
+async function shrinkPhoto(blob){
+  try{
+    const bm = await createImageBitmap(blob), W = 180, H = 225, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H; const g = cv.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0,0,W,H);
+    const k = Math.max(W/bm.width, H/bm.height), w = bm.width*k, h = bm.height*k;
+    g.imageSmoothingQuality = "high"; g.drawImage(bm, (W-w)/2, (H-h)*0.3, w, h);
+    return cv.toDataURL("image/jpeg", 0.8);
+  }catch(e){ return ""; }
+}
+const MIME = {png:"image/png", jpg:"image/jpeg", jpeg:"image/jpeg", gif:"image/gif", bmp:"image/bmp", webp:"image/webp"};
+async function zipPhoto(z, path){
+  const ext = (path.split(".").pop()||"").toLowerCase(); if(!MIME[ext]) return "";
+  const b = await z.readBin(path); return b ? shrinkPhoto(new Blob([b], {type:MIME[ext]})) : "";
 }
 function colIndex(ref){ const m = /^([A-Z]+)/.exec(ref||""); if(!m) return -1; let n = 0; for(const ch of m[1]) n = n*26 + (ch.charCodeAt(0)-64); return n-1; }
 async function readXlsx(buf){
@@ -2449,17 +2641,18 @@ async function readXlsx(buf){
   const relMap = {}; [...rels.getElementsByTagName("Relationship")].forEach(r=>relMap[r.getAttribute("Id")] = r.getAttribute("Target"));
   const ssTxt = await z.read("xl/sharedStrings.xml"), ss = [];
   if(ssTxt){ [...xml(ssTxt).getElementsByTagName("si")].forEach(si=>ss.push([...si.getElementsByTagName("t")].map(t=>t.textContent).join(""))); }
-  const sheets = [];
+  const sheets = []; let rich;
   for(const s of [...wb.getElementsByTagName("sheet")]){
     const rid = s.getAttribute("r:id") || s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
     let target = relMap[rid] || ""; target = target.replace(/^\/?xl\//,""); if(target.startsWith("/")) target = target.slice(1);
     const txt = await z.read("xl/"+target); if(!txt) continue;
-    const doc = xml(txt), rows = [];
+    const doc = xml(txt), rows = [], vms = [];
     [...doc.getElementsByTagName("row")].forEach(r=>{
       const ri = (+r.getAttribute("r")||rows.length+1)-1, arr = [];
       [...r.getElementsByTagName("c")].forEach((c,ci)=>{
         let idx = colIndex(c.getAttribute("r")); if(idx<0) idx = ci;
         const t = c.getAttribute("t"), v = c.getElementsByTagName("v")[0];
+        if(c.getAttribute("vm")) vms.push({r:ri, c:idx, vm:+c.getAttribute("vm")});
         let val = "";
         if(t==="s") val = v ? (ss[+v.textContent]||"") : "";
         else if(t==="inlineStr") val = [...c.getElementsByTagName("t")].map(x=>x.textContent).join("");
@@ -2469,12 +2662,25 @@ async function readXlsx(buf){
       });
       rows[ri] = Array.from(arr, x=>x||"");
     });
-    sheets.push({name:s.getAttribute("name"), rows:Array.from(rows, r=>r||[]).filter(r=>r.some(x=>x!==""))});
+    const kept = Array.from(rows, (r,i)=>[r||[], i]).filter(x=>x[0].some(v=>v!==""));
+    let pics = [];
+    try{
+      pics = await drawingPics(z, xml, "xl/"+target, doc);
+      if(vms.length){ if(rich===undefined) rich = await richPics(z, xml); if(rich) vms.forEach(x=>{ const p = rich(x.vm); if(p) pics.push({r:x.r, c:x.c, path:p}); }); }
+    }catch(e){ pics = []; }
+    sheets.push({name:s.getAttribute("name"), rows:kept.map(x=>x[0]), rnum:kept.map(x=>x[1]), pics});
   }
+  sheets.zip = z;
   return sheets;
 }
 /* ---------- Marksheet import wizard ---------- */
-const IMP = {sheets:[], file:"", si:0};
+const IMP = {sheets:[], file:"", si:0, zip:null};
+function picFor(s, j, nameI){
+  if(!s.pics || !s.pics.length || !s.rnum) return null;
+  const r = s.rnum[j], here = s.pics.filter(p=>p.r===r);
+  if(!here.length) return null;
+  return here.sort((a,b)=>Math.abs(a.c-nameI)-Math.abs(b.c-nameI))[0];
+}
 const normH = s => String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 function guessHeaderRow(rows){
   for(let i=0;i<Math.min(rows.length,12);i++){ const r = rows[i]||[], txt = r.filter(x=>x && isNaN(parseFloat(x))).length; if(txt>=2) return i; }
@@ -2529,7 +2735,8 @@ function impCollect(){
   const nameI = +$("impName").value, surI = +$("impSur").value, filI = +$("impFilt").value, fv = normH($("impFiltVal").value), type = $("impType").value;
   const cols = [...$("impComps").querySelectorAll("[data-ic]")].map(el=>+el.value);
   const rows = [], skipped = [];
-  s.rows.slice(hr+1).forEach(r=>{
+  s.rows.slice(hr+1).forEach((r, jj)=>{
+    const pic = picFor(s, hr+1+jj, nameI);
     let name = (r[nameI]||"").trim(); if(surI>=0 && r[surI]) name = (r[surI].trim()+" "+name).trim();
     if(!name || /^(total|average|mean|max|min|class average)/i.test(name) || normH(name)===normH(impHeaders()[nameI])) return;
     if(filI>=0 && fv){ if(normGroup(r[filI])!==normGroup(fv) && normH(r[filI])!==fv) return; }
@@ -2546,24 +2753,25 @@ function impCollect(){
       if(v==null) skipped.push(name+" ("+K[i].code+": "+raw+")");
       return v;
     });
-    rows.push({name, marks});
+    rows.push({name, marks, pic});
   });
   return {rows, skipped, map:{sheet:impSheet().name, name:impHeaders()[nameI], sur:surI>=0?impHeaders()[surI]:"", filter:filI>=0?impHeaders()[filI]:"", filterVal:$("impFiltVal").value.trim(), type, comps:cols.map(ci=>ci>=0?impHeaders()[ci]:"")}};
 }
 function impPreview(){
   const c = cls(), {rows, skipped} = impCollect();
-  const known = rows.filter(r=>findStudent(c, r.name)).length;
+  const known = rows.filter(r=>findStudent(c, r.name)).length, pics = rows.filter(r=>r.pic).length;
   $("impMsg").className = "msg" + (rows.length ? " good" : " err");
-  $("impMsg").textContent = rows.length ? `Ready: ${rows.length} students (${known} already in this class, ${rows.length-known} new).` + (skipped.length ? ` ${skipped.length} values will be skipped because they are not valid for this class.` : "")
+  $("impMsg").textContent = rows.length ? `Ready: ${rows.length} students (${known} already in this class, ${rows.length-known} new).` + (pics ? ` ${pics} student photo${pics>1?"s":""} found next to the names.` : "") + (skipped.length ? ` ${skipped.length} values will be skipped because they are not valid for this class.` : "")
     : "No student rows found. Check the name column, header row and filter.";
   $("impGo").disabled = !rows.length;
-  $("impPrev").innerHTML = rows.slice(0,5).map(r=>`<tr><td>${esc(r.name)}</td>${r.marks.map((m,i)=>`<td>${m===undefined?"·":m==null?"–":esc(markLabel(c,i,m))}</td>`).join("")}</tr>`).join("");
+  $("impPrev").innerHTML = rows.slice(0,5).map(r=>`<tr><td>${r.pic?'<span class="pic-dot" title="Photo found">&#9679;</span> ':""}${esc(r.name)}</td>${r.marks.map((m,i)=>`<td>${m===undefined?"·":m==null?"–":esc(markLabel(c,i,m))}</td>`).join("")}</tr>`).join("");
   $("impPrevHead").innerHTML = `<th>Student</th>${comps(c).map(k=>`<th>${esc(k.code)}</th>`).join("")}`;
 }
 async function impLoadFile(file){
   IMP.file = file.name; $("impMsg").className = "msg"; $("impMsg").textContent = "Reading "+file.name+"…";
   try{
-    if(/\.xlsx$/i.test(file.name)) IMP.sheets = await readXlsx(await file.arrayBuffer());
+    IMP.zip = null;
+    if(/\.xlsx$/i.test(file.name)){ IMP.sheets = await readXlsx(await file.arrayBuffer()); IMP.zip = IMP.sheets.zip; }
     else if(/\.xls$/i.test(file.name)) throw new Error("Old .xls files cannot be read. In Excel or Google Sheets, save or download as .xlsx or .csv.");
     else IMP.sheets = [{name:file.name, rows:parseDelimited(await file.text())}];
     IMP.sheets = IMP.sheets.filter(s=>s.rows.length);
@@ -2575,10 +2783,10 @@ async function impLoadFile(file){
 
 /* ---------- Consolidated report cards ---------- */
 const CARDS_KEY = "thrw-cards";
-const CARD_STYLES = ["cert","classic","academic","soft","table"];
-const cards = {sources:[], tutor:{}, tutorName:"", own:true, group:"", student:"", style:"cert", head:""};
-function loadCards(){ try{ const r = JSON.parse(localStorage.getItem(CARDS_KEY)||"null"); if(r){ cards.sources = Array.isArray(r.sources)?r.sources:[]; cards.tutor = r.tutor||{}; cards.tutorName = r.tutorName||""; cards.own = r.own!==false; cards.style = CARD_STYLES.includes(r.style) ? r.style : "cert"; cards.head = r.head||""; } }catch(e){} }
-function saveCards(){ try{ localStorage.setItem(CARDS_KEY, JSON.stringify({sources:cards.sources, tutor:cards.tutor, tutorName:cards.tutorName, own:cards.own, style:cards.style, head:cards.head})); }catch(e){ setSaved("Could not save report card data. Storage may be full."); } }
+const CARD_STYLES = ["navy","maroon","forest","slate","table"];
+const cards = {sources:[], tutor:{}, tutorName:"", own:true, group:"", student:"", style:"navy", head:"", photos:{}, logo:"", year:""};
+function loadCards(){ try{ const r = JSON.parse(localStorage.getItem(CARDS_KEY)||"null"); if(r){ cards.sources = Array.isArray(r.sources)?r.sources:[]; cards.tutor = r.tutor||{}; cards.tutorName = r.tutorName||""; cards.own = r.own!==false; cards.style = CARD_STYLES.includes(r.style) ? r.style : (r.style==="classic" ? "maroon" : "navy"); cards.head = r.head||""; cards.photos = (r.photos && typeof r.photos==="object") ? r.photos : {}; cards.logo = typeof r.logo==="string" ? r.logo : ""; cards.year = r.year||""; } }catch(e){} }
+function saveCards(){ try{ localStorage.setItem(CARDS_KEY, JSON.stringify({sources:cards.sources, tutor:cards.tutor, tutorName:cards.tutorName, own:cards.own, style:cards.style, head:cards.head, photos:cards.photos, logo:cards.logo, year:cards.year})); }catch(e){ setSaved("Could not save report card data. Storage may be full."); } }
 const normName = s => String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z\s'-]/g," ").split(/\s+/).filter(Boolean).sort().join(" ");
 const normGroup = s => String(s||"").toLowerCase().replace(/\b(grade|year|class|division|section|form|gr|yr)\b/g," ").replace(/[^a-z0-9]+/g,"");
 function ovNorm(c, ov){
@@ -2596,12 +2804,15 @@ function score100(c, st, ov){
   }
   const n = ovNorm(c, ov); return n==null ? null : Math.round(n*100);
 }
+function gradeMax(c){ return (isMyp(c) || (curOf(c).scale==="dp17")) ? 7 : null; }
 function classPack(c){
-  const K = comps(c);
+  const K = comps(c), myp = isMyp(c), gmax = gradeMax(c);
   return {group:(c.group||c.label).trim(), label:c.label, subject:plainSubj(c)+(c.opt?" "+c.opt:""), course:c.course||plainSubj(c), curriculum:curOf(c).name, level:levelName(c),
     teacher:state.settings.teacher||"", term:state.settings.term||"",
-    students:c.students.map(st=>{ const ov = overall(c, st); return {name:st.name, first:st.first, score:score100(c, st, ov), grade:ov?ov.lab:"", gradeNote:ov&&ov.pred?"predicted":(ov&&ov.partial?"based on work so far":""), avg:ov&&ov.pct!=null&&!ov.pred?ov.pct+"%":"", norm:ovNorm(c, ov),
-      target:st.target||"", marks:K.map((k,i)=>({code:k.code, name:k.n, v:st.marks[i]==null?"":markLabel(c,i,st.marks[i])})), comment:st.comment.trim(),
+    fam:famOf(c), gmax, scale:(scaleOf(c)||{}).name||"",
+    students:c.students.map(st=>{ const ov = overall(c, st); return {name:st.name, first:st.first, photo:st.photo||"", score:score100(c, st, ov), grade:ov?ov.lab:"", gmax,
+      total:myp && ov ? ov.tot : "", totMax:myp ? K.length*8 : "", gradeNote:ov&&ov.pred?"predicted":(ov&&ov.partial?"based on work so far":""), avg:ov&&ov.pct!=null&&!ov.pred?ov.pct+"%":"", norm:ovNorm(c, ov),
+      target:st.target||"", marks:K.map((k,i)=>({code:k.code, name:k.n, v:st.marks[i]==null?"":(myp && !native(c) ? String(Math.round(st.marks[i]*8/100)) : markLabel(c,i,st.marks[i])), of:myp?8:null})), comment:st.comment.trim(),
       att:st.att==null?"":LEVELS.att[st.att], eff:LEVELS.eff[st.eff], beh:LEVELS.beh[st.beh], hw:LEVELS.hw[st.hw]||"", eng:LEVELS.eng[st.eng]||""}; })};
 }
 function ownPacks(){ return state.order.map(id=>state.classes[id]).filter(Boolean).filter(c=>c.students.length).map(classPack); }
@@ -2613,7 +2824,8 @@ function cardGroups(){
     if(!g[k]) g[k] = {key:k, label:p.group||"Ungrouped", students:{}};
     p.students.forEach(s=>{
       const nk = normName(s.name); if(!nk) return;
-      const S = g[k].students[nk] || (g[k].students[nk] = {key:nk, name:s.name, first:s.first, subjects:[]});
+      const S = g[k].students[nk] || (g[k].students[nk] = {key:nk, name:s.name, first:s.first, subjects:[], photo:""});
+      if(!S.photo) S.photo = cards.photos[nk] || s.photo || "";
       S.subjects.push(Object.assign({}, s, {subject:p.subject, course:p.course, teacher:p.teacher, curriculum:p.curriculum, level:p.level, term:p.term}));
     });
   });
@@ -2640,7 +2852,7 @@ function tutorDraft(S){
 }
 function renderCards(){
   const G = cardGroups(), keys = Object.keys(G).sort((a,b)=>G[a].label.localeCompare(G[b].label, undefined, {numeric:true}));
-  $("cardOwn").checked = cards.own; $("tutorName").value = cards.tutorName; $("cardStyle").value = cards.style; $("headName").value = cards.head;
+  $("cardOwn").checked = cards.own; $("tutorName").value = cards.tutorName; $("cardStyle").value = cards.style; $("headName").value = cards.head; $("cardYear").value = cards.year; $("logoState").textContent = cards.logo ? "Logo added" : "";
   $("cardSources").innerHTML = (cards.sources.length ? cards.sources.map(s=>`<li><span><b>${esc(s.teacher||"Teacher")}</b> ${esc(s.classes.map(p=>p.course+" "+p.group).join(", "))} <span class="msg">(${s.classes.reduce((a,p)=>a+p.students.length,0)} students, ${esc(s.file)})</span></span><button class="btn small danger" type="button" data-rmsrc="${esc(s.id)}">Remove</button></li>`).join("") : `<li class="msg">No files loaded yet. Ask each subject teacher to export a report card file, then load them here.</li>`);
   if(!keys.includes(cards.group)) cards.group = keys[0] || "";
   $("cardGroup").innerHTML = keys.map(k=>`<option value="${esc(k)}">${esc(G[k].label)} (${Object.keys(G[k].students).length} students)</option>`).join("");
@@ -2652,11 +2864,99 @@ function renderCards(){
   const maxSub = Math.max(...studs.map(s=>s.subjects.length));
   $("cardList").innerHTML = studs.map(s=>{ const done = s.subjects.filter(x=>x.comment).length, tut = (cards.tutor[cards.group]||{})[s.key];
     return `<li><button type="button" data-card="${esc(s.key)}" aria-current="${s.key===cards.student}"><span class="nm">${esc(s.name)}</span><span class="sub">${s.subjects.length} subject${s.subjects.length>1?"s":""}, ${done} comment${done===1?"":"s"}${tut?", homeroom comment":""}${s.subjects.length<maxSub?' <b class="warnc">missing subjects</b>':""}</span></button></li>`; }).join("");
-  const S = grp.students[cards.student]; if(S) $("cardPreview").innerHTML = cardHtml(S, grp, false);
+  const S = grp.students[cards.student]; if(S) showPreview(S, grp);
   const t = (cards.tutor[cards.group]||{})[cards.student] || "";
   $("tutorText").value = t; $("tutorWc").textContent = words(t)+" words";
 }
-function cardHtml(S, grp, forPrint){ return cards.style==="table" ? tableCardHtml(S, grp, forPrint) : certHtml(S, grp, forPrint); }
+function cardHtml(S, grp, forPrint){ return cards.style==="table" ? tableCardHtml(S, grp, forPrint) : acadHtml(S, grp, forPrint); }
+const gmaxOf = x => x.gmax || (/(MYP|Diploma)/i.test(x.curriculum||"") ? 7 : null);
+const ofOf = (x, m) => m.of || (/MYP/i.test(x.curriculum||"") ? 8 : null);
+function markTxt(x, m){ const of = ofOf(x, m); return of && /^\d+(\.\d+)?$/.test(String(m.v)) ? `${esc(m.v)}<small>/${of}</small>` : esc(m.v); }
+function modeWord(S, k){
+  const idx = S.subjects.map(x=>habitIdx(k, x[k])).filter(i=>i!=null);
+  if(!idx.length) return "";
+  return LEVELS[k][Math.round(idx.reduce((a,b)=>a+b,0)/idx.length)];
+}
+function cardSummary(S){
+  const g7 = S.subjects.filter(x=>gmaxOf(x)===7 && /^[1-7]$/.test(String(x.grade)));
+  if(g7.length && g7.length===S.subjects.filter(x=>x.grade).length){
+    const a = g7.reduce((s,x)=>s+(+x.grade),0)/g7.length;
+    return {val:a.toFixed(1), of:"7", label:"Average grade", award:a>=6?"With distinction":a>=5?"With merit":""};
+  }
+  const v = S.subjects.map(subScore).filter(x=>x!=null);
+  if(!v.length) return null;
+  const a = Math.round(v.reduce((s,x)=>s+x,0)/v.length);
+  return {val:String(a), of:"100", label:"Average score", award:a>=85?"With distinction":a>=70?"With merit":""};
+}
+function acadHtml(S, grp, forPrint){
+  const school = state.settings.school || "", term = (S.subjects[0]||{}).term || state.settings.term || "";
+  const tut = (cards.tutor[grp.key]||{})[S.key] || "", sum = cardSummary(S);
+  const crest = (school||"School").split(/\s+/).filter(w=>/^[A-Za-z]/.test(w) && !/^(of|the|and|for)$/i.test(w)).slice(0,3).map(w=>w[0].toUpperCase()).join("") || "S";
+  const anyIB = S.subjects.some(x=>gmaxOf(x)===7), anyMyp = S.subjects.some(x=>(x.marks||[]).some(m=>ofOf(x,m)===8));
+  const att = modeWord(S, "att");
+  const rows = S.subjects.map(x=>{
+    const crit = (x.marks||[]).filter(m=>m.v!=="" && m.v!=null);
+    const g = gmaxOf(x);
+    return `<tr><td class="ac-sub"><b>${esc(x.course)}</b><span>${esc(x.teacher||"")}</span></td>
+      <td class="ac-crit">${crit.length?`<div class="ac-cells">${crit.map(m=>`<span title="${esc(m.name||"")}"><em>${esc(m.code||"")}</em>${markTxt(x,m)}</span>`).join("")}</div>`:'<span class="ac-mut">Not assessed</span>'}${x.total!==""&&x.total!=null&&x.totMax?`<div class="ac-tot">Total ${esc(x.total)} / ${esc(x.totMax)}</div>`:""}</td>
+      <td class="ac-grade"><b>${x.grade?esc(x.grade):"–"}</b>${g&&x.grade?`<small>/ ${g}</small>`:""}${x.gradeNote?`<span class="ac-mut">${esc(x.gradeNote)}</span>`:""}${x.target?`<span class="ac-mut">Target ${esc(x.target)}</span>`:""}</td>
+      <td class="ac-hab">${esc(x.eff||"–")}</td><td class="ac-hab">${esc(x.beh||"–")}</td><td class="ac-hab">${esc(x.hw||"–")}</td></tr>`; }).join("");
+  const comments = S.subjects.filter(x=>x.comment).map(x=>`<div class="ac-cm"><h6>${esc(x.course)}${x.teacher?` <span>${esc(x.teacher)}</span>`:""}</h6><p>${esc(x.comment)}</p></div>`).join("");
+  const photo = S.photo ? `<img src="${S.photo}" alt="Photo of ${esc(S.name)}">` : `<span>${esc(initials(S.name))}</span>`;
+  const keyBits = [];
+  if(anyMyp) keyBits.push("MYP criteria are assessed from 0 to 8.");
+  if(anyIB) keyBits.push("Final grades are on a scale of 1 (lowest) to 7 (highest).");
+  return `<div class="ac-wrap"><article class="ac" data-tone="${esc(cards.style)}"><div class="ac-in">
+    <header class="ac-head">
+      <div class="ac-crest">${cards.logo?`<img src="${cards.logo}" alt="School logo">`:`<span>${esc(crest)}</span>`}</div>
+      <div class="ac-title"><p class="ac-school">${esc(school||"School report")}</p><h3>Academic Report</h3><p class="ac-term">${esc(term)}${cards.year?" · "+esc(cards.year):""}</p></div>
+      <div class="ac-photo">${photo}</div>
+    </header>
+    <div class="ac-info">
+      <div><span>Student</span><b>${esc(S.name)}</b></div>
+      <div><span>Grade and division</span><b>${esc(grp.label)}</b></div>
+      <div><span>Homeroom teacher</span><b>${esc(cards.tutorName||"–")}</b></div>
+      <div><span>Attendance</span><b>${esc(att||"–")}</b></div>
+      ${sum?`<div class="ac-avg"><span>${sum.label}</span><b>${esc(sum.val)}<small> / ${sum.of}</small></b>${sum.award?`<em>${sum.award}</em>`:""}</div>`:""}
+    </div>
+    <h4 class="ac-h">Achievement and approaches to learning</h4>
+    <table class="ac-tbl"><thead><tr><th>Subject</th><th>${anyMyp?"Criteria (out of 8)":"Assessment"}</th><th>Grade</th><th>Effort</th><th>Behaviour</th><th>Homework</th></tr></thead><tbody>${rows}</tbody></table>
+    ${keyBits.length?`<p class="ac-key">${keyBits.join(" ")}</p>`:""}
+    ${comments?`<h4 class="ac-h">Subject teachers’ comments</h4><div class="ac-cms">${comments}</div>`:""}
+    <h4 class="ac-h">Homeroom teacher’s comment</h4>
+    <div class="ac-hr">${tut?`<p>${esc(tut)}</p>`:`<p class="ac-mut">${forPrint?"":"No homeroom comment yet. Write one below, or click Draft from subject results."}</p>`}</div>
+    <footer class="ac-sign"><div><span></span>Homeroom teacher${cards.tutorName?`<b>${esc(cards.tutorName)}</b>`:""}</div><div><span></span>Principal${cards.head?`<b>${esc(cards.head)}</b>`:""}</div><div><span></span>Parent or guardian</div></footer>
+  </div></article></div>`;
+}
+/* Shrink the text until each card fits on one A4 page. */
+function fitCards(root){
+  let tight = 0;
+  root.querySelectorAll(".ac").forEach(card=>{
+    card.classList.remove("ac-over");
+    const inner = card.querySelector(".ac-in"), lim = card.clientHeight; let fs = 9.4;
+    card.style.setProperty("--fs", fs+"pt");
+    while(inner.scrollHeight > lim+1 && fs > 6.4){ fs = Math.round((fs-0.2)*10)/10; card.style.setProperty("--fs", fs+"pt"); }
+    const over = inner.scrollHeight > lim+1;
+    if(over){ fs = 7.2; card.style.setProperty("--fs", fs+"pt"); card.classList.add("ac-over"); }
+    if(over || fs<7.2) tight++; card.dataset.over = over ? "1" : "";
+  });
+  return tight;
+}
+function scalePreview(){
+  const w = document.querySelector("#cardPreview .ac-wrap"); if(!w) return;
+  const card = w.firstElementChild, k = Math.min(1, w.parentElement.clientWidth / card.offsetWidth);
+  card.style.transform = `scale(${k})`; w.style.height = (card.offsetHeight*k)+"px";
+}
+window.addEventListener("resize", scalePreview);
+function showPreview(S, grp){
+  const box = $("cardPreview"); box.innerHTML = cardHtml(S, grp, false);
+  if(cards.style==="table"){ $("cardFit").textContent = ""; return; }
+  const fit = ()=>{ const tight = fitCards(box); scalePreview();
+  const over = !!box.querySelector('.ac[data-over="1"]');
+  $("cardFit").textContent = over ? "Too long for one page, so it continues on a second page. Shorter comments will keep it on one page." : tight ? "Fits on one page, but the text is small. Shorter comments will make it easier to read." : "Fits on one A4 page.";
+  $("cardFit").className = "msg " + (tight ? "err" : "good"); };
+  fit(); if(document.fonts && document.fonts.status!=="loaded") document.fonts.ready.then(fit);
+}
 const HABITS = [["eff","Effort"],["beh","Behaviour"],["hw","Homework"],["eng","Engagement"],["att","Attendance"]];
 const subScore = x => x.score!=null ? x.score : (x.norm!=null ? Math.round(x.norm*100) : null);
 const bandOf = v => v==null ? "none" : v>=80 ? "hi" : v>=60 ? "good" : v>=40 ? "mid" : "low";
@@ -2710,7 +3010,7 @@ function tableCardHtml(S, grp, forPrint){
   const school = state.settings.school || "", term = (S.subjects[0]||{}).term || state.settings.term || "";
   const tut = (cards.tutor[grp.key]||{})[S.key] || "";
   const rows = S.subjects.map(x=>`<tr><td><b>${esc(x.course)}</b><span class="rc-sub">${esc(x.curriculum)}${x.level?", "+esc(x.level):""}${x.teacher?"<br>"+esc(x.teacher):""}</span></td>
-    <td class="rc-g">${x.grade?esc(x.grade):"–"}${x.gradeNote?`<span class="rc-sub">${esc(x.gradeNote)}</span>`:""}${x.target?`<span class="rc-sub">Target ${esc(x.target)}</span>`:""}</td>
+    <td class="rc-g">${x.grade?esc(x.grade):"–"}${gmaxOf(x)&&x.grade?` / ${gmaxOf(x)}`:""}${(x.marks||[]).some(m=>m.v!==""&&m.v!=null)?`<span class="rc-sub">${(x.marks||[]).filter(m=>m.v!==""&&m.v!=null).map(m=>esc(m.code)+" "+esc(m.v)+(ofOf(x,m)&&/^\d+$/.test(String(m.v))?"/"+ofOf(x,m):"")).join(", ")}</span>`:""}${x.gradeNote?`<span class="rc-sub">${esc(x.gradeNote)}</span>`:""}${x.target?`<span class="rc-sub">Target ${esc(x.target)}</span>`:""}</td>
     <td>${x.comment?esc(x.comment):'<span class="rc-sub">No comment yet</span>'}</td></tr>`).join("");
   return `<article class="rcard">
     <header class="rc-head"><div><p class="rc-school">${esc(school||"School report")}</p><h3>${esc(S.name)}</h3><p class="rc-sub">${esc(grp.label)}, ${esc(term)}</p></div><div class="rc-badge">${S.subjects.length}<span>subjects</span></div></header>
@@ -2740,6 +3040,7 @@ async function loadCardFiles(files){
       if(d.kind!=="report-card-file" || !Array.isArray(d.classes)) throw 0;
       const id = (d.teacher||"t")+"|"+d.classes.map(p=>p.label).join(",");
       cards.sources = cards.sources.filter(s=>s.id!==id);
+      d.classes.forEach(p=>(p.students||[]).forEach(st=>{ if(st.photo){ const k = normName(st.name); if(k && !cards.photos[k]) cards.photos[k] = st.photo; delete st.photo; } }));
       cards.sources.push({id, file:f.name, teacher:d.teacher, term:d.term, classes:d.classes}); ok++;
     }catch(e){ bad.push(f.name); }
   }
@@ -2770,19 +3071,24 @@ $("impHead").addEventListener("change", ()=>{ $("impHead").dataset.sheet = Strin
 ["impName","impSur","impFilt","impType"].forEach(id=>$(id).addEventListener("change", impPreview));
 $("impFiltVal").addEventListener("input", impPreview);
 $("impComps").addEventListener("change", impPreview);
-$("impGo").addEventListener("click", ()=>{
+$("impGo").addEventListener("click", async ()=>{
   const c = cls(), n = comps(c).length, {rows, skipped, map} = impCollect();
-  let added = 0, updated = 0;
-  rows.forEach(r=>{
+  let added = 0, updated = 0, photos = 0;
+  $("impGo").disabled = true;
+  if(rows.some(r=>r.pic)){ $("impMsg").className = "msg"; $("impMsg").textContent = "Reading student photos…"; }
+  for(const r of rows){
     let st = findStudent(c, r.name) || c.students.find(x=>normName(x.name)===normName(r.name));
     if(!st){ st = mkStudent(r.name, "", n); c.students.push(st); added++; } else updated++;
     r.marks.forEach((m,i)=>{ if(m!==undefined) st.marks[i] = m; });
-  });
+    if(r.pic && IMP.zip){ const url = await zipPhoto(IMP.zip, r.pic.path); if(url){ st.photo = url; photos++; } }
+  }
+  sortStudents(c);
+  $("impGo").disabled = false;
   c.importMap = map;
   if(!state.open && c.students[0]) state.open = c.students[0].id;
   renderRail(); renderRoster(); scheduleSave(c.id);
   $("impMsg").className = "msg good";
-  $("impMsg").textContent = `Imported marks for ${rows.length} students (${updated} updated, ${added} added).` + (skipped.length ? ` Skipped ${skipped.length} values: ${skipped.slice(0,4).join(", ")}${skipped.length>4?"…":""}` : "") + " These column choices will be reused next time.";
+  $("impMsg").textContent = `Imported marks for ${rows.length} students (${updated} updated, ${added} added)${photos?`, with ${photos} photo${photos>1?"s":""}`:""}. Students are sorted A to Z.` + (skipped.length ? ` Skipped ${skipped.length} values: ${skipped.slice(0,4).join(", ")}${skipped.length>4?"…":""}` : "") + " These column choices will be reused next time.";
 });
 /* report cards */
 $("cardsNav").addEventListener("click", ()=>{ cardsOn = true; showCards(true); });
@@ -2794,11 +3100,52 @@ $("cardList").addEventListener("click", e=>{ const b = e.target.closest("[data-c
 $("tutorName").addEventListener("input", e=>{ cards.tutorName = e.target.value; saveCards(); });
 $("cardStyle").addEventListener("change", e=>{ cards.style = e.target.value; saveCards(); renderCards(); });
 $("headName").addEventListener("change", e=>{ cards.head = e.target.value.slice(0,60); saveCards(); renderCards(); });
-$("tutorText").addEventListener("input", e=>{ (cards.tutor[cards.group] ||= {})[cards.student] = e.target.value; $("tutorWc").textContent = words(e.target.value)+" words"; saveCards(); const S = cardGroups()[cards.group]; if(S && S.students[cards.student]) $("cardPreview").innerHTML = cardHtml(S.students[cards.student], S, false); });
+$("tutorText").addEventListener("input", e=>{ (cards.tutor[cards.group] ||= {})[cards.student] = e.target.value; $("tutorWc").textContent = words(e.target.value)+" words"; saveCards(); const S = cardGroups()[cards.group]; if(S && S.students[cards.student]) showPreview(S.students[cards.student], S); });
 $("tutorDraft").addEventListener("click", ()=>{ const G = cardGroups()[cards.group]; const S = G && G.students[cards.student]; if(!S) return; (cards.tutor[cards.group] ||= {})[cards.student] = tutorDraft(S); saveCards(); renderCards(); });
 $("tutorDraftAll").addEventListener("click", ()=>{ const G = cardGroups()[cards.group]; if(!G) return; const t = (cards.tutor[cards.group] ||= {}); let n = 0; Object.values(G.students).forEach(S=>{ if(!t[S.key]){ t[S.key] = tutorDraft(S); n++; } }); saveCards(); renderCards(); $("cardMsg").className = "msg good"; $("cardMsg").textContent = n ? `Drafted ${n} homeroom comments. Read and edit each one before printing.` : "Every student already has a homeroom comment."; });
 $("cardDoc").addEventListener("click", ()=>{ const G = cardGroups()[cards.group]; if(!G) return; download(`report-cards-${G.label.replace(/[^A-Za-z0-9]+/g,"-")}-${fileStamp()}.doc`, cardsDocHtml(G), "application/msword"); $("cardMsg").className = "msg good"; $("cardMsg").textContent = `Exported ${Object.keys(G.students).length} report cards. Each student starts on a new page in Word.`; });
-$("cardPrint").addEventListener("click", ()=>{ const G = cardGroups()[cards.group]; if(!G) return; $("printArea").innerHTML = Object.values(G.students).sort((a,b)=>a.name.localeCompare(b.name)).map(S=>cardHtml(S, G, true)).join(""); window.print(); });
+$("cardPrint").addEventListener("click", async ()=>{
+  const G = cardGroups()[cards.group]; if(!G) return;
+  const html = Object.values(G.students).sort((a,b)=>a.name.localeCompare(b.name)).map(S=>cardHtml(S, G, true)).join("");
+  if(cards.style==="table"){ $("printArea").innerHTML = html; window.print(); return; }
+  if(document.fonts) await document.fonts.ready;
+  const m = $("acMeasure"); m.innerHTML = html; fitCards(m);
+  $("printArea").innerHTML = m.innerHTML; m.innerHTML = "";
+  setTimeout(()=>window.print(), 50);
+});
+$("cardPhotos").addEventListener("change", async e=>{
+  const files = [...e.target.files]; e.target.value = ""; if(!files.length) return;
+  const G = cardGroups(), keys = new Set(Object.values(G).flatMap(g=>Object.keys(g.students)));
+  $("cardMsg").className = "msg"; $("cardMsg").textContent = "Reading photos…";
+  let ok = 0, miss = [];
+  for(const f of files.filter(f=>/\.xlsx$/i.test(f.name))){
+    try{
+      const sh = await readXlsx(await f.arrayBuffer());
+      for(const s of sh){
+        if(!s.pics.length) continue;
+        const hr = guessHeaderRow(s.rows), H = s.rows[hr]||[];
+        let ni = bestCol(H, ["student name","full name","name","student","pupil","learner"]); if(ni<0) ni = 0;
+        const si = bestCol(H, ["surname","last name","family name"], new Set([ni]));
+        for(let j=hr+1;j<s.rows.length;j++){
+          const p = picFor(s, j, ni); if(!p) continue;
+          const nm = ((si>=0 && si!==ni ? (s.rows[j][si]||"")+" " : "") + (s.rows[j][ni]||"")).trim(), k = normName(nm); if(!k) continue;
+          const url = await zipPhoto(sh.zip, p.path); if(url){ cards.photos[k] = url; ok++; if(!keys.has(k)) miss.push(nm); }
+        }
+      }
+    }catch(err){ miss.push(f.name); }
+  }
+  const imgs = files.filter(f=>!/\.xlsx$/i.test(f.name));
+  if(imgs.length){ const r = await photosFromFiles(imgs, k=>url=>{ cards.photos[k] = url; if(!keys.has(k)) miss.push(k); }); ok += r.ok; miss = miss.concat(r.miss); }
+  saveCards(); renderCards();
+  $("cardMsg").className = "msg " + (ok ? "good" : "err");
+  $("cardMsg").textContent = `Added ${ok} photo${ok===1?"":"s"}.` + (miss.length ? ` Not matched to a student yet: ${miss.slice(0,5).join(", ")}${miss.length>5?"…":""}.` : "");
+});
+$("cardLogo").addEventListener("change", async e=>{
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  try{ const bm = await createImageBitmap(f), k = Math.min(1, 240/Math.max(bm.width,bm.height)), cv = document.createElement("canvas"); cv.width = Math.round(bm.width*k); cv.height = Math.round(bm.height*k); cv.getContext("2d").drawImage(bm,0,0,cv.width,cv.height); cards.logo = cv.toDataURL("image/png"); saveCards(); renderCards(); }
+  catch(err){ $("cardMsg").className = "msg err"; $("cardMsg").textContent = "That logo could not be read. Try a .png or .jpg file."; }
+});
+$("cardYear").addEventListener("change", e=>{ cards.year = e.target.value.slice(0,30); saveCards(); renderCards(); });
 $("cardCsv").addEventListener("click", ()=>{
   const G = cardGroups()[cards.group]; if(!G) return;
   const studs = Object.values(G.students).sort((a,b)=>a.name.localeCompare(b.name)), subs = [...new Set(studs.flatMap(s=>s.subjects.map(x=>x.course)))].sort();
@@ -2822,5 +3169,6 @@ if(firstRun) setTimeout(()=>openMe(true), 200);
 if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
 </script>
 <div id="printArea"></div>
+<div id="acMeasure" aria-hidden="true"></div>
 </body>
 </html>
