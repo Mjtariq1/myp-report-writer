@@ -3,35 +3,52 @@
   "name": "TeachersHub Report Writer",
   "short_name": "Report Writer",
   "description": "Write clear, personal end-of-term report comments in minutes. Enter marks for IB, Cambridge, Edexcel, US or Indian curricula, choose options for each student, and get comments for parents. Works offline.",
-  "start_url": "./",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#EEF1F4",
   "theme_color": "#2F3E9E",
   "lang": "en",
   "dir": "ltr",
-  "categories": [
-    "education",
-    "productivity"
+  "categories": ["education", "productivity", "utilities"],
+  "prefer_related_applications": false,
+  "related_applications": [
+    { "platform": "windows", "url": "https://apps.microsoft.com/detail/9ND5W7QG2W0F", "id": "9ND5W7QG2W0F" }
   ],
+  "launch_handler": { "client_mode": ["focus-existing", "auto"] },
+  "edge_side_panel": { "preferred_width": 480 },
   "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshots/wide-1.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Write report comments for a whole class" },
+    { "src": "screenshots/wide-2.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Import a marksheet from Excel or Google Sheets" },
+    { "src": "screenshots/narrow-1.png", "sizes": "768x1152", "type": "image/png", "form_factor": "narrow", "label": "Works on phones and tablets, even offline" }
+  ],
+  "shortcuts": [
+    { "name": "Import marksheet", "short_name": "Import", "description": "Import marks from Excel, CSV or Google Sheets", "url": "./?action=import", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Report cards", "short_name": "Report cards", "description": "Make consolidated one-page report cards", "url": "./?action=cards", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "How to use", "short_name": "Help", "description": "Open the quick guide", "url": "./?action=guide", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "file_handlers": [
     {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "action": "./?action=open-file",
+      "accept": {
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+        "text/csv": [".csv"],
+        "text/tab-separated-values": [".tsv"],
+        "application/json": [".json"]
+      },
+      "launch_type": "single-client"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./?action=share",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
 }

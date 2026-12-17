@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TeachersHub Report Writer</title>
 <meta name="theme-color" content="#2F3E9E">
+<meta name="description" content="Write clear, personal end-of-term report comments in minutes. IB, Cambridge, Edexcel, US and Indian curricula. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -3166,7 +3167,46 @@ $("lengthSel").value = state.settings.length;
 applyTheme();
 renderAll();
 if(firstRun) setTimeout(()=>openMe(true), 200);
-if("serviceWorker" in navigator){ window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
+/* ---------- Installed app: offline, shortcuts, file opening, sharing ---------- */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", async ()=>{
+    try{
+      const reg = await navigator.serviceWorker.register("sw.js");
+      if("sync" in reg) window.addEventListener("online", ()=>{ reg.sync.register("refresh-app").catch(()=>{}); });
+      if("periodicSync" in reg){
+        try{ const p = await navigator.permissions.query({name:"periodic-background-sync"}); if(p.state==="granted") await reg.periodicSync.register("refresh-app", {minInterval: 24*60*60*1000}); }catch(_){}
+      }
+    }catch(_){}
+  });
+}
+(function(){
+  const openImportPanel = ()=>{ if(!cls()) { setSaved("Add a class first, then import a marksheet."); return false; } if($("importPanel").hidden) $("importBtn").click(); return true; };
+  const openCards = ()=>{ $("cardsNav").click(); };
+  async function openFiles(files){
+    if(!files.length) return;
+    const json = files.filter(f=>/\.json$/i.test(f.name)), sheets = files.filter(f=>/\.(xlsx|csv|tsv|txt)$/i.test(f.name));
+    if(json.length){ openCards(); await loadCardFiles(json); }
+    if(sheets.length && openImportPanel()) await impLoadFile(sheets[0]);
+  }
+  function runAction(params){
+    const a = params.get("action");
+    if(a==="import") openImportPanel();
+    else if(a==="cards") openCards();
+    else if(a==="guide") $("guideDlg").showModal();
+    else if(a==="share"){
+      const t = [params.get("title"), params.get("text"), params.get("url")].filter(Boolean).join("\n").trim();
+      if(t && openImportPanel()){ $("impPaste").value = t; $("impPaste").focus(); setSaved("Shared text is in the import box. Check it, then click Use pasted table."); }
+    }
+    if(a){ try{ history.replaceState(null, "", location.pathname); }catch(_){} }
+  }
+  if("launchQueue" in window){
+    window.launchQueue.setConsumer(async lp=>{
+      if(lp.files && lp.files.length){ const files = await Promise.all(lp.files.map(h=>h.getFile())); await openFiles(files); }
+      else if(lp.targetURL){ runAction(new URL(lp.targetURL).searchParams); }
+    });
+  }
+  setTimeout(()=>runAction(new URLSearchParams(location.search)), 300);
+})();
 </script>
 <div id="printArea"></div>
 <div id="acMeasure" aria-hidden="true"></div>
